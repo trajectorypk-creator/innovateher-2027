@@ -14,7 +14,7 @@ export async function POST(req) {
       return NextResponse.json({ error: 'Email and password are required' }, { status: 400 });
     }
     await connectDB();
-    const admin = await Admin.findOne({ email: String(email).toLowerCase().trim() });
+    const admin = await Admin.findOne({ email: String(email).trim().toLowerCase() });
     if (!admin) return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
 
     const ok = await bcrypt.compare(String(password), admin.passwordHash);

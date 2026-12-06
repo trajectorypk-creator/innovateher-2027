@@ -86,14 +86,11 @@ export default function SettingsPanel() {
         <p className="mt-1 text-xs text-slate-500">Shown to participants during registration.</p>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <TextInput label="Bank Name" value={settings.bankDetails.bankName || ''} onChange={(e) => setBank('bankName', e.target.value)} />
-          <TextInput label="Account Title" value={settings.bankDetails.accountTitle || ''} onChange={(e) => setBank('accountTitle', e.target.value)} />
+          <TextInput label="Account Name" value={settings.bankDetails.accountTitle || ''} onChange={(e) => setBank('accountTitle', e.target.value)} />
           <TextInput label="Account Number" value={settings.bankDetails.accountNumber || ''} onChange={(e) => setBank('accountNumber', e.target.value)} />
-          <Field label="EasyPaisa">
-            <input className="input" value={settings.bankDetails.easypaisa || ''} onChange={(e) => setBank('easypaisa', e.target.value)} />
-          </Field>
-          <Field label="JazzCash">
-            <input className="input" value={settings.bankDetails.jazzcash || ''} onChange={(e) => setBank('jazzcash', e.target.value)} />
-          </Field>
+          <TextInput label="IBAN" value={settings.bankDetails.iban || ''} onChange={(e) => setBank('iban', e.target.value)} />
+          <TextInput label="Easypaisa Account Name" value={settings.bankDetails.easypaisaName || ''} onChange={(e) => setBank('easypaisaName', e.target.value)} />
+          <TextInput label="Easypaisa Account Number" value={settings.bankDetails.easypaisa || ''} onChange={(e) => setBank('easypaisa', e.target.value)} />
         </div>
       </div>
 

@@ -41,8 +41,14 @@ export default function SummarySidebar({ competition, category, teamType, teamSi
           {bankDetails?.accountNumber && (
             <div className="mt-4 rounded-lg border border-edge bg-obsidian/60 p-3 text-xs text-slate-400">
               <p className="font-semibold text-slate-300">Pay to</p>
-              <p className="mt-1">{bankDetails.accountTitle}</p>
-              <p className="font-mono">{bankDetails.accountNumber}</p>
+              <p className="mt-1">
+                {bankDetails.accountTitle} — <span className="font-mono text-slate-200">{bankDetails.accountNumber}</span> ({bankDetails.bankName})
+              </p>
+              {bankDetails.easypaisa && (
+                <p className="mt-1">
+                  {bankDetails.easypaisaName} — <span className="font-mono text-slate-200">{bankDetails.easypaisa}</span> (Easypaisa)
+                </p>
+              )}
             </div>
           )}
 

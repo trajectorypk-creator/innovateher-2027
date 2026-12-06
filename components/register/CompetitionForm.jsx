@@ -405,10 +405,11 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
             <div className="mt-4 space-y-2.5 text-sm">
               {[
                 { label: 'Bank', value: bankDetails.bankName },
-                { label: 'Account Title', value: bankDetails.accountTitle },
+                { label: 'Account Name', value: bankDetails.accountTitle },
                 { label: 'Account Number', value: bankDetails.accountNumber },
-                { label: 'EasyPaisa', value: bankDetails.easypaisa },
-                { label: 'JazzCash', value: bankDetails.jazzcash },
+                { label: 'IBAN', value: bankDetails.iban },
+                { label: 'Easypaisa Name', value: bankDetails.easypaisaName },
+                { label: 'Easypaisa Number', value: bankDetails.easypaisa },
               ]
                 .filter((r) => r.value)
                 .map((r) => (

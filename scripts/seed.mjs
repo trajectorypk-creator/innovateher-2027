@@ -13,7 +13,7 @@ const { default: Settings } = await import('../lib/models/Settings.js');
 const { DEFAULT_SETTINGS } = await import('../lib/constants.js');
 
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/innovateher';
-const email = (process.env.ADMIN_EMAIL || 'admin@trajectory.pk').toLowerCase();
+const email = (process.env.ADMIN_EMAIL || 'trajectory.pk@gmail.com').toLowerCase();
 const password = process.env.ADMIN_PASSWORD || 'InnovateHER@2027';
 
 async function main() {
@@ -30,10 +30,18 @@ async function main() {
 
   await Settings.updateOne(
     { key: 'global' },
-    { $setOnInsert: { key: 'global', ...DEFAULT_SETTINGS } },
+    {
+      $set: { bankDetails: DEFAULT_SETTINGS.bankDetails },
+      $setOnInsert: {
+        key: 'global',
+        venue: DEFAULT_SETTINGS.venue,
+        registrationOpen: DEFAULT_SETTINGS.registrationOpen,
+        competitions: DEFAULT_SETTINGS.competitions,
+      },
+    },
     { upsert: true }
   );
-  console.log('• Settings initialised');
+  console.log('• Settings initialised / payment details updated');
 
   await mongoose.disconnect();
   console.log('✔ Seed complete');
