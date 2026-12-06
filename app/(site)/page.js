@@ -1,0 +1,30 @@
+import Hero from '@/components/landing/Hero';
+import About from '@/components/landing/About';
+import CompetitionsGrid from '@/components/landing/CompetitionsGrid';
+import Workshops from '@/components/landing/Workshops';
+import Awards from '@/components/landing/Awards';
+import CTABanner from '@/components/landing/CTABanner';
+import { getSettings } from '@/lib/settings';
+
+export const dynamic = 'force-dynamic';
+
+export default async function LandingPage() {
+  let venue = 'To Be Announced';
+  try {
+    const settings = await getSettings();
+    venue = settings?.venue || venue;
+  } catch {
+    // DB not reachable yet — fall back to default text.
+  }
+
+  return (
+    <>
+      <Hero venue={venue} />
+      <About />
+      <CompetitionsGrid />
+      <Workshops />
+      <Awards />
+      <CTABanner />
+    </>
+  );
+}

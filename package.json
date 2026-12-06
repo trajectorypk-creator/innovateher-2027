@@ -1,0 +1,29 @@
+{
+  "name": "innovateher-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Girls in Tech: InnovateHER 2027 - Registration & Admin platform",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "seed": "node scripts/seed.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "jose": "^5.9.6",
+    "lucide-react": "^1.88.0",
+    "mongoose": "^8.9.5",
+    "next": "^14.2.35",
+    "nodemailer": "^10.6.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17"
+  }
+}
