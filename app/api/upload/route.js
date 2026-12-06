@@ -3,6 +3,7 @@ import { promises as fs } from 'fs';
 import path from 'path';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 const MAX_BYTES = 6 * 1024 * 1024; // 6MB
 
