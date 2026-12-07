@@ -5,7 +5,7 @@ import { getSettings } from '@/lib/settings';
 import { getAdmin } from '@/lib/auth';
 import { makeRegId } from '@/lib/utils';
 import { COMPETITIONS } from '@/lib/constants';
-import { sendRegistrationEmails } from '@/lib/mailer';
+import { sendAdminRegistrationEmail } from '@/lib/mailer';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -112,10 +112,10 @@ export async function POST(req) {
       paymentStatus: 'pending',
     });
 
-    // Fire-and-forget email notifications. Errors are caught inside the mailer and
-    // must never block or fail the registration response.
-    sendRegistrationEmails(doc.toObject()).catch((e) =>
-      console.error('[mailer] registration notification error:', e?.message || e)
+    // Notify the admin team only. The participant confirmation/slip email is
+    // deliberately withheld until an admin verifies the payment.
+    sendAdminRegistrationEmail(doc.toObject()).catch((e) =>
+      console.error('[mailer] admin notification error:', e?.message || e)
     );
 
     return NextResponse.json({
