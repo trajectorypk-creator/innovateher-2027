@@ -60,7 +60,7 @@ export default function VolunteerForm() {
   if (done) {
     return (
       <div className="card p-8 text-center">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-cyan-300">
           <CircleCheck className="h-5 w-5" strokeWidth={1.75} />
         </span>
         <h3 className="mt-3 font-display text-xl font-bold uppercase tracking-wide text-white">Application Received</h3>

@@ -80,8 +80,8 @@ export default function CompetitionsGrid() {
         ))}
       </div>
 
-      <p className="mx-auto mt-5 max-w-2xl rounded-lg border border-emerald-500/25 bg-emerald-500/5 px-4 py-2.5 text-center text-xs text-emerald-200/90">
-        <strong className="font-semibold text-emerald-300">Geo Party: Quiz Challenge</strong> is compulsory and included
+      <p className="mx-auto mt-5 max-w-2xl rounded-lg border border-cyan-400/25 bg-cyan-400/5 px-4 py-2.5 text-center text-xs text-cyan-200/90">
+        <strong className="font-semibold text-cyan-300">Geo Party: Quiz Challenge</strong> is compulsory and included
         free with every registration — no extra fee.
       </p>
 
@@ -151,7 +151,7 @@ export default function CompetitionsGrid() {
                   <div>
                     <p className="text-[11px] uppercase tracking-wider text-slate-500">Entry Fee</p>
                     {included ? (
-                      <p className="font-semibold text-emerald-300">Included Free</p>
+                      <p className="font-semibold text-cyan-300">Included Free</p>
                     ) : (
                       <p className="flex items-baseline gap-1.5">
                         {c.normalFee > early && (
@@ -176,7 +176,7 @@ export default function CompetitionsGrid() {
                     View Details
                   </button>
                   {included ? (
-                    <span className="inline-flex flex-1 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-300">
+                    <span className="inline-flex flex-1 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-4 py-2.5 text-sm font-semibold text-cyan-300">
                       Included Free
                     </span>
                   ) : (
@@ -244,7 +244,7 @@ export default function CompetitionsGrid() {
               <div>
                 <p className="text-[11px] uppercase tracking-wider text-slate-500">Early Bird Fee</p>
                 {isIncluded(selected) ? (
-                  <p className="font-semibold text-emerald-300">Included Free</p>
+                  <p className="font-semibold text-cyan-300">Included Free</p>
                 ) : (
                   <p className="flex items-baseline gap-1.5">
                     {selected.normalFee > feeOf(selected.id) && (
@@ -266,7 +266,7 @@ export default function CompetitionsGrid() {
             <div className="mt-6 flex gap-3">
               <button onClick={() => setSelected(null)} className="btn-ghost flex-1">Close</button>
               {isIncluded(selected) ? (
-                <span className="inline-flex flex-1 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-300">
+                <span className="inline-flex flex-1 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-4 py-2.5 text-sm font-semibold text-cyan-300">
                   Included with every registration
                 </span>
               ) : (

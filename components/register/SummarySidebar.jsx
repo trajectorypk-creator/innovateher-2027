@@ -55,13 +55,13 @@ export default function SummarySidebar({
             </div>
           </div>
           {showDiscount && (
-            <span className="mt-3 inline-flex rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+            <span className="mt-3 inline-flex rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
               Early Bird Discount Applied
             </span>
           )}
 
-          <div className="mt-4 rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3 text-xs text-emerald-200/90">
-            <p className="font-semibold text-emerald-300">Mandatory Add-on</p>
+          <div className="mt-4 rounded-lg border border-cyan-400/25 bg-cyan-400/5 p-3 text-xs text-cyan-200/90">
+            <p className="font-semibold text-cyan-300">Mandatory Add-on</p>
             <p className="mt-1">Geo Party Quiz Challenge (Included)</p>
           </div>
 

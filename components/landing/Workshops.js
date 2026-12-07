@@ -15,48 +15,46 @@ export default function Workshops() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 flex flex-col space-y-4">
           {WORKSHOPS.map((w, i) => {
             const Icon = WORKSHOP_ICONS[i];
-            const featured = i === 1;
+            const num = String(i + 1).padStart(2, '0');
             const points = (w.desc.match(/[^.]+\./g) || []).map((s) => s.trim()).filter(Boolean);
             const asList = points.length > 1;
 
             return (
               <div
                 key={w.title}
-                className={`card card-hover flex h-full flex-col justify-between p-6 ${
-                  featured ? 'border-cyber/40' : 'border-gold/25'
-                }`}
+                className="flex flex-col gap-5 rounded-xl border border-white/10 bg-[#0D131F] p-6 transition-colors hover:border-cyan-400/35 md:flex-row md:items-center md:justify-between"
               >
-                <div>
-                  <span
-                    className={`flex h-12 w-12 items-center justify-center rounded-xl border ${
-                      featured
-                        ? 'border-cyber/30 bg-cyber/10 text-indigo-300'
-                        : 'border-gold/25 bg-gold/10 text-gold-light'
-                    }`}
-                  >
+                <div className="flex items-center gap-4 md:w-80 md:flex-none">
+                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300">
                     {Icon && <Icon className="h-5 w-5" strokeWidth={1.75} />}
                   </span>
+                  <div>
+                    <span className="font-display text-xs font-bold tracking-[0.25em] text-cyan-400/70">{num}</span>
+                    <h3 className="mt-0.5 font-display text-base font-bold uppercase leading-tight tracking-wide text-white">
+                      {w.title}
+                    </h3>
+                  </div>
+                </div>
 
-                  <h3 className="mt-5 font-display text-lg font-bold uppercase tracking-wide text-white">{w.title}</h3>
+                <div className="hidden h-12 w-px flex-none bg-white/10 md:block" />
 
+                <div className="flex-1">
                   {asList ? (
-                    <ul className="mt-4 space-y-3">
+                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                       {points.map((p) => (
                         <li key={p} className="flex gap-2.5 text-sm leading-relaxed text-slate-400">
-                          <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-cyan-400/70" />
+                          <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-cyan-400/60" />
                           <span>{p}</span>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-3 text-sm leading-relaxed text-slate-400">{w.desc}</p>
+                    <p className="text-sm leading-relaxed text-slate-400">{w.desc}</p>
                   )}
                 </div>
-
-                <div className={`mt-6 h-px w-full ${featured ? 'bg-cyber/20' : 'bg-gold/15'}`} />
               </div>
             );
           })}

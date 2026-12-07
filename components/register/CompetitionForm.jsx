@@ -252,7 +252,7 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
               <span
                 className={`flex h-9 w-9 items-center justify-center rounded-full border text-sm font-bold transition ${
                   done
-                    ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
+                    ? 'border-cyan-400/50 bg-cyan-400/15 text-cyan-300'
                     : current
                     ? 'border-gold/60 bg-gold-grad text-obsidian'
                     : 'border-edge bg-obsidian text-slate-500'
@@ -310,8 +310,8 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
               ))}
           </SelectInput>
 
-          <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 text-xs leading-relaxed text-emerald-200/90">
-            <span className="font-semibold text-emerald-300">Geo Party: Quiz Challenge</span> is compulsory and included
+          <div className="rounded-xl border border-cyan-400/25 bg-cyan-400/5 p-4 text-xs leading-relaxed text-cyan-200/90">
+            <span className="font-semibold text-cyan-300">Geo Party: Quiz Challenge</span> is compulsory and included
             free with every registration — you are automatically enrolled, no extra fee.
           </div>
 
