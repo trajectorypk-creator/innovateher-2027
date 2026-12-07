@@ -1,4 +1,5 @@
 import RegisterClient from '@/components/register/RegisterClient';
+import ZoomNotice from '@/components/landing/ZoomNotice';
 import { EVENT } from '@/lib/constants';
 
 export const dynamic = 'force-dynamic';
@@ -21,6 +22,10 @@ export default function RegisterPage({ searchParams }) {
           {EVENT.subtitle}. Complete the form below to secure your place — open to female students only. Need help? Call{' '}
           <a href={`tel:${EVENT.contact}`} className="font-semibold text-gold-light">{EVENT.contact}</a>.
         </p>
+      </div>
+
+      <div className="mt-10">
+        <ZoomNotice />
       </div>
 
       <RegisterClient preselect={preselect} initialTab={initialTab} />

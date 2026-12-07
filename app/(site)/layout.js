@@ -1,5 +1,6 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import WelcomeAlert from '@/components/WelcomeAlert';
 
 export default function SiteLayout({ children }) {
   return (
@@ -7,6 +8,7 @@ export default function SiteLayout({ children }) {
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      <WelcomeAlert />
     </div>
   );
 }

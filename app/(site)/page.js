@@ -2,6 +2,7 @@ import Hero from '@/components/landing/Hero';
 import About from '@/components/landing/About';
 import CompetitionsGrid from '@/components/landing/CompetitionsGrid';
 import Workshops from '@/components/landing/Workshops';
+import ZoomNotice from '@/components/landing/ZoomNotice';
 import Awards from '@/components/landing/Awards';
 import CTABanner from '@/components/landing/CTABanner';
 import { getSettings } from '@/lib/settings';
@@ -23,6 +24,9 @@ export default async function LandingPage() {
       <About />
       <CompetitionsGrid />
       <Workshops />
+      <section className="shell pt-4 pb-2">
+        <ZoomNotice />
+      </section>
       <Awards />
       <CTABanner />
     </>

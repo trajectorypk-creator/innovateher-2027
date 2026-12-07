@@ -15,16 +15,48 @@ export default function Workshops() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
           {WORKSHOPS.map((w, i) => {
             const Icon = WORKSHOP_ICONS[i];
+            const featured = i === 1;
+            const points = (w.desc.match(/[^.]+\./g) || []).map((s) => s.trim()).filter(Boolean);
+            const asList = points.length > 1;
+
             return (
-              <div key={w.title} className="card card-hover p-7">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-gold/25 bg-gold/10 text-gold-light">
-                  {Icon && <Icon className="h-5 w-5" strokeWidth={1.75} />}
-                </span>
-                <h3 className="mt-5 font-display text-lg font-bold uppercase tracking-wide text-white">{w.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-400">{w.desc}</p>
+              <div
+                key={w.title}
+                className={`card card-hover flex h-full flex-col justify-between p-6 ${
+                  featured ? 'border-cyber/40' : 'border-gold/25'
+                }`}
+              >
+                <div>
+                  <span
+                    className={`flex h-12 w-12 items-center justify-center rounded-xl border ${
+                      featured
+                        ? 'border-cyber/30 bg-cyber/10 text-indigo-300'
+                        : 'border-gold/25 bg-gold/10 text-gold-light'
+                    }`}
+                  >
+                    {Icon && <Icon className="h-5 w-5" strokeWidth={1.75} />}
+                  </span>
+
+                  <h3 className="mt-5 font-display text-lg font-bold uppercase tracking-wide text-white">{w.title}</h3>
+
+                  {asList ? (
+                    <ul className="mt-4 space-y-3">
+                      {points.map((p) => (
+                        <li key={p} className="flex gap-2.5 text-sm leading-relaxed text-slate-400">
+                          <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-cyan-400/70" />
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-3 text-sm leading-relaxed text-slate-400">{w.desc}</p>
+                  )}
+                </div>
+
+                <div className={`mt-6 h-px w-full ${featured ? 'bg-cyber/20' : 'bg-gold/15'}`} />
               </div>
             );
           })}
