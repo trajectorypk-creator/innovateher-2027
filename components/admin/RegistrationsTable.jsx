@@ -197,7 +197,6 @@ export default function RegistrationsTable({ competitions = [] }) {
                     ['Name', selected.lead?.fullName],
                     ['Phone', selected.lead?.phone],
                     ['Email', selected.lead?.email],
-                    ['CNIC / B-Form', selected.lead?.cnic],
                     ['Institution', selected.lead?.institution],
                     ['Education Level', selected.lead?.educationLevel],
                   ].map(([k, v]) => (

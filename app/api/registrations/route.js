@@ -4,12 +4,13 @@ import Registration from '@/lib/models/Registration';
 import { getSettings } from '@/lib/settings';
 import { getAdmin } from '@/lib/auth';
 import { makeRegId } from '@/lib/utils';
+import { COMPETITIONS } from '@/lib/constants';
 import { sendRegistrationEmails } from '@/lib/mailer';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const LEAD_REQUIRED = ['fullName', 'phone', 'email', 'cnic', 'institution', 'educationLevel'];
+const LEAD_REQUIRED = ['fullName', 'phone', 'email', 'institution', 'educationLevel'];
 
 export async function POST(req) {
   try {
@@ -20,8 +21,17 @@ export async function POST(req) {
       return NextResponse.json({ error: 'Registration is currently closed.' }, { status: 403 });
     }
 
-    const comp = (settings.competitions || []).find((c) => c.id === body.competition);
-    if (!comp) return NextResponse.json({ error: 'Invalid competition selected.' }, { status: 400 });
+    const liveComp = (settings.competitions || []).find((c) => c.id === body.competition);
+    const constComp = COMPETITIONS.find((c) => c.id === body.competition);
+    if (!liveComp && !constComp) {
+      return NextResponse.json({ error: 'Invalid competition selected.' }, { status: 400 });
+    }
+    if (constComp?.selectable === false) {
+      return NextResponse.json({ error: 'This module is included automatically and cannot be selected.' }, { status: 400 });
+    }
+    // Merge live Settings values (fee / team limits) over the canonical constants
+    // so feeMode & normalFee metadata stay authoritative.
+    const comp = { ...constComp, ...liveComp, feeMode: constComp?.feeMode || liveComp?.feeMode || 'per-person' };
     if (!['junior', 'senior'].includes(body.category)) {
       return NextResponse.json({ error: 'Invalid category.' }, { status: 400 });
     }
@@ -59,7 +69,8 @@ export async function POST(req) {
     await connectDB();
 
     const feePerParticipant = Number(comp.fee) || 0;
-    const totalFee = feePerParticipant * teamSize;
+    // Per-team modules charge a flat team fee; per-person modules multiply by team size.
+    const totalFee = comp.feeMode === 'per-team' ? feePerParticipant : feePerParticipant * teamSize;
 
     let regId = makeRegId();
     for (let i = 0; i < 6; i++) {
@@ -79,7 +90,7 @@ export async function POST(req) {
         fullName: lead.fullName,
         phone: lead.phone,
         email: lead.email,
-        cnic: lead.cnic,
+        cnic: lead.cnic || '',
         institution: lead.institution,
         educationLevel: lead.educationLevel,
       },

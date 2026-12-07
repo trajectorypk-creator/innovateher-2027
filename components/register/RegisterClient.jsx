@@ -9,7 +9,7 @@ import { COMPETITIONS, DEFAULT_SETTINGS } from '@/lib/constants';
 export default function RegisterClient({ preselect = '', initialTab = 'competition' }) {
   const [tab, setTab] = useState(initialTab === 'volunteer' ? 'volunteer' : 'competition');
   const [settings, setSettings] = useState({
-    competitions: COMPETITIONS.map((c) => ({ id: c.id, name: c.name, fee: c.fee, minTeam: c.minTeam, maxTeam: c.maxTeam })),
+    competitions: COMPETITIONS.map((c) => ({ ...c })),
     bankDetails: DEFAULT_SETTINGS.bankDetails,
     registrationOpen: true,
     loading: true,
@@ -21,7 +21,19 @@ export default function RegisterClient({ preselect = '', initialTab = 'competiti
       .then((r) => r.json())
       .then((d) =>
         setSettings((s) => ({
-          competitions: d.competitions?.length ? d.competitions : s.competitions,
+          // Merge live Settings values (fee / team limits) over the canonical
+          // constants so feeMode / normalFee / selectable metadata stays authoritative.
+          competitions: COMPETITIONS.map((c) => {
+            const live = (d.competitions || []).find((x) => x.id === c.id) || {};
+            return {
+              ...c,
+              ...live,
+              name: c.name,
+              feeMode: c.feeMode,
+              normalFee: c.normalFee,
+              selectable: c.selectable,
+            };
+          }),
           bankDetails: d.bankDetails || s.bankDetails,
           registrationOpen: typeof d.registrationOpen === 'boolean' ? d.registrationOpen : true,
           loading: false,

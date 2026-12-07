@@ -8,7 +8,7 @@ export default function Workshops() {
     <section id="workshops" className="relative py-20">
       <div className="shell">
         <div className="text-center">
-          <span className="section-eyebrow">Workshops &amp; Learning</span>
+          <span className="section-eyebrow">Interactive Learning Sessions</span>
           <h2 className="section-title">Explore. Learn. Get Inspired.</h2>
           <p className="mx-auto mt-4 max-w-2xl text-slate-400">
             Beyond the competition floor — hands-on sessions, real-world demos and stories from women shaping technology.

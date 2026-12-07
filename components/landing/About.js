@@ -17,7 +17,7 @@ export default function About() {
             compete, learn and showcase their potential in technology.
           </p>
           <p className="mt-4 text-base leading-relaxed text-slate-400">
-            From robotics and circuit design to AI creativity, sustainability and strategy, InnovateHER 2027 offers a
+            From robotics and circuit design to AI creativity and STEM quiz challenges, InnovateHER 2027 offers a
             platform to build real skills, meet inspiring women in tech, and be recognised on a national stage.
           </p>
 
@@ -54,7 +54,7 @@ export default function About() {
               <p className="mt-4 text-sm leading-relaxed text-slate-400">
                 {i === 0
                   ? 'Designed for younger innovators getting started with technology — beginner-friendly challenges with strong mentorship and support.'
-                  : 'For older students and university participants competing at a higher technical level across hardware, AI and strategy tracks.'}
+                  : 'For older students and university participants competing at a higher technical level across hardware, electronics, AI and STEM tracks.'}
               </p>
             </div>
           ))}

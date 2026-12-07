@@ -2,18 +2,19 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { Bot, Brain, Check, CircuitBoard, Globe, Lightbulb, Palette, X } from 'lucide-react';
+import { Bot, Brain, Check, CircuitBoard, Palette, X } from 'lucide-react';
 import { COMPETITIONS, COMPETITION_CATEGORIES } from '@/lib/constants';
 import { formatPKR } from '@/lib/utils';
 
 const COMPETITION_ICONS = {
-  robotics: Bot,
+  'robo-race': Bot,
   circuit: CircuitBoard,
-  quiz: Brain,
+  'geo-quiz': Brain,
   poster: Palette,
-  innovation: Lightbulb,
-  sdgs: Globe,
 };
+
+const isIncluded = (c) => c.feeMode === 'included' || c.selectable === false;
+const feeSuffix = (c) => (c.feeMode === 'per-team' ? '/team' : '/person');
 
 export default function CompetitionsGrid() {
   const [active, setActive] = useState('All');
@@ -40,7 +41,7 @@ export default function CompetitionsGrid() {
   }, []);
 
   const list = useMemo(
-    () => (active === 'All' ? COMPETITIONS : COMPETITIONS.filter((c) => c.category === active)),
+    () => (active === 'All' ? COMPETITIONS : COMPETITIONS.filter((c) => c.name === active)),
     [active]
   );
 
@@ -56,10 +57,10 @@ export default function CompetitionsGrid() {
   return (
     <section id="competitions" className="shell py-20">
       <div className="text-center">
-        <span className="section-eyebrow">Competitions &amp; Challenges</span>
+        <span className="section-eyebrow">Competition Modules</span>
         <h2 className="section-title">Choose Your Challenge</h2>
         <p className="mx-auto mt-4 max-w-2xl text-slate-400">
-          Six cyber-charged challenges across hardware, AI, strategy and sustainability. Open to female students only.
+          Four challenge modules across robotics, electronics, STEM quiz and AI creativity. Open to female students only.
         </p>
       </div>
 
@@ -79,10 +80,17 @@ export default function CompetitionsGrid() {
         ))}
       </div>
 
+      <p className="mx-auto mt-5 max-w-2xl rounded-lg border border-emerald-500/25 bg-emerald-500/5 px-4 py-2.5 text-center text-xs text-emerald-200/90">
+        <strong className="font-semibold text-emerald-300">Geo Party: Quiz Challenge</strong> is compulsory and included
+        free with every registration — no extra fee.
+      </p>
+
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((c) => {
           const Icon = COMPETITION_ICONS[c.id];
           const num = String(COMPETITIONS.findIndex((x) => x.id === c.id) + 1).padStart(2, '0');
+          const included = isIncluded(c);
+          const early = feeOf(c.id);
           return (
             <article
               key={c.id}
@@ -113,10 +121,15 @@ export default function CompetitionsGrid() {
                   <div className="flex items-center justify-between">
                     <span className="font-display text-xs font-bold tracking-[0.2em] text-cyan-400/70">{num}</span>
                     <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-200">
-                      {c.category}
+                      {c.chip}
                     </span>
                   </div>
                   <div>
+                    {c.badge && (
+                      <span className="mb-2 flex w-fit rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                        {c.badge}
+                      </span>
+                    )}
                     <h3 className="font-display text-lg font-bold uppercase leading-tight tracking-wide text-white">{c.name}</h3>
                     <p className="mt-1 text-[11px] uppercase tracking-widest text-cyan-300/80">{c.tagline}</p>
                   </div>
@@ -125,19 +138,33 @@ export default function CompetitionsGrid() {
 
               {/* Info body */}
               <div className="flex flex-1 flex-col justify-between bg-[#0D131F] p-5">
-                <p className="line-clamp-2 text-sm leading-relaxed text-slate-400">{c.desc}</p>
+                <div>
+                  <p className="line-clamp-3 text-sm leading-relaxed text-slate-400">{c.desc}</p>
+                  {c.importantNote && (
+                    <p className="mt-3 line-clamp-2 rounded-md border border-amber-500/25 bg-amber-500/5 px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-200/90">
+                      {c.importantNote}
+                    </p>
+                  )}
+                </div>
 
                 <div className="my-4 grid grid-cols-2 gap-3 border-y border-white/5 py-3 text-sm">
                   <div>
                     <p className="text-[11px] uppercase tracking-wider text-slate-500">Entry Fee</p>
-                    <p className="font-semibold tabular-nums text-amber-400">
-                      {formatPKR(feeOf(c.id))}
-                      <span className="text-xs text-slate-500"> /person</span>
-                    </p>
+                    {included ? (
+                      <p className="font-semibold text-emerald-300">Included Free</p>
+                    ) : (
+                      <p className="flex items-baseline gap-1.5">
+                        {c.normalFee > early && (
+                          <span className="text-xs text-slate-500 line-through">{formatPKR(c.normalFee)}</span>
+                        )}
+                        <span className="font-semibold tabular-nums text-amber-400">{formatPKR(early)}</span>
+                        <span className="text-xs text-slate-500">{feeSuffix(c)}</span>
+                      </p>
+                    )}
                   </div>
                   <div>
                     <p className="text-[11px] uppercase tracking-wider text-slate-500">Team Size</p>
-                    <p className="font-semibold tabular-nums text-slate-200">{teamOf(c)}</p>
+                    <p className="font-semibold tabular-nums text-slate-200">{included ? 'All participants' : teamOf(c)}</p>
                   </div>
                 </div>
 
@@ -148,12 +175,18 @@ export default function CompetitionsGrid() {
                   >
                     View Details
                   </button>
-                  <Link
-                    href={`/register?competition=${c.id}`}
-                    className="inline-flex flex-1 items-center justify-center rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-sm font-semibold text-amber-400 transition-all hover:bg-amber-500 hover:text-slate-950"
-                  >
-                    Register
-                  </Link>
+                  {included ? (
+                    <span className="inline-flex flex-1 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-300">
+                      Included Free
+                    </span>
+                  ) : (
+                    <Link
+                      href={`/register?competition=${c.id}`}
+                      className="inline-flex flex-1 items-center justify-center rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-sm font-semibold text-amber-400 transition-all hover:bg-amber-500 hover:text-slate-950"
+                    >
+                      Register
+                    </Link>
+                  )}
                 </div>
               </div>
             </article>
@@ -179,7 +212,7 @@ export default function CompetitionsGrid() {
                 </span>
                 <div>
                   <h3 className="font-display text-lg font-bold uppercase tracking-wide text-white">{selected.name}</h3>
-                  <span className="chip mt-1 border-cyan-400/40 bg-cyan-400/10 text-cyan-300">{selected.category}</span>
+                  <span className="chip mt-1 border-cyan-400/40 bg-cyan-400/10 text-cyan-300">{selected.tagline}</span>
                 </div>
               </div>
               <button onClick={() => setSelected(null)} className="text-slate-400 transition-colors hover:text-white" aria-label="Close">
@@ -189,31 +222,58 @@ export default function CompetitionsGrid() {
 
             <p className="mt-5 text-sm leading-relaxed text-slate-300">{selected.desc}</p>
 
-            <ul className="mt-4 space-y-2.5">
-              {selected.details.map((d) => (
-                <li key={d} className="flex gap-2.5 text-sm text-slate-400">
-                  <Check className="mt-0.5 h-4 w-4 flex-none text-gold-light" strokeWidth={1.75} />
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
+            {selected.details?.length > 0 && (
+              <ul className="mt-4 space-y-2.5">
+                {selected.details.map((d) => (
+                  <li key={d} className="flex gap-2.5 text-sm text-slate-400">
+                    <Check className="mt-0.5 h-4 w-4 flex-none text-gold-light" strokeWidth={1.75} />
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {selected.importantNote && (
+              <div className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3.5 text-xs leading-relaxed text-amber-200/90">
+                <p className="mb-1 font-semibold uppercase tracking-wider text-amber-300">Important</p>
+                {selected.importantNote}
+              </div>
+            )}
 
             <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-obsidian/60 p-4 text-sm">
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-slate-500">Entry Fee</p>
-                <p className="font-semibold tabular-nums text-amber-400">{formatPKR(feeOf(selected.id))} <span className="text-xs text-slate-500">/person</span></p>
+                <p className="text-[11px] uppercase tracking-wider text-slate-500">Early Bird Fee</p>
+                {isIncluded(selected) ? (
+                  <p className="font-semibold text-emerald-300">Included Free</p>
+                ) : (
+                  <p className="flex items-baseline gap-1.5">
+                    {selected.normalFee > feeOf(selected.id) && (
+                      <span className="text-xs text-slate-500 line-through">{formatPKR(selected.normalFee)}</span>
+                    )}
+                    <span className="font-semibold tabular-nums text-amber-400">{formatPKR(feeOf(selected.id))}</span>
+                    <span className="text-xs text-slate-500">{feeSuffix(selected)}</span>
+                  </p>
+                )}
               </div>
               <div>
                 <p className="text-[11px] uppercase tracking-wider text-slate-500">Team Size</p>
-                <p className="font-semibold tabular-nums text-slate-200">{teamOf(selected)}</p>
+                <p className="font-semibold tabular-nums text-slate-200">
+                  {isIncluded(selected) ? 'All participants' : teamOf(selected)}
+                </p>
               </div>
             </div>
 
             <div className="mt-6 flex gap-3">
               <button onClick={() => setSelected(null)} className="btn-ghost flex-1">Close</button>
-              <Link href={`/register?competition=${selected.id}`} className="btn-gold flex-1">
-                Register for this Challenge
-              </Link>
+              {isIncluded(selected) ? (
+                <span className="inline-flex flex-1 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-300">
+                  Included with every registration
+                </span>
+              ) : (
+                <Link href={`/register?competition=${selected.id}`} className="btn-gold flex-1">
+                  Register for this Challenge
+                </Link>
+              )}
             </div>
           </div>
         </div>

@@ -32,7 +32,7 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
     competition: preselect || '',
     teamType: 'individual',
     teamSize: 1,
-    lead: { fullName: '', phone: '', email: '', cnic: '', institution: '', educationLevel: '' },
+    lead: { fullName: '', phone: '', email: '', institution: '', educationLevel: '' },
     members: [],
     screenshot: '',
     transactionId: '',
@@ -45,8 +45,12 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
   const minTeam = comp?.minTeam || 1;
   const maxTeam = comp?.maxTeam || 1;
   const effectiveTeamSize = form.teamType === 'team' ? Math.min(Math.max(form.teamSize, minTeam), maxTeam) : 1;
-  const feePerParticipant = comp?.fee || 0;
-  const totalFee = feePerParticipant * effectiveTeamSize;
+  const feeMode = comp?.feeMode || 'per-person';
+  const earlyFee = comp?.fee || 0;
+  const normalFee = comp?.normalFee ?? earlyFee;
+  const isPerTeam = feeMode === 'per-team';
+  const totalFee = isPerTeam ? earlyFee : earlyFee * effectiveTeamSize;
+  const normalTotalFee = isPerTeam ? normalFee : normalFee * effectiveTeamSize;
 
   // Keep the members array length in sync with the effective team size.
   useEffect(() => {
@@ -112,7 +116,6 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
       if (!l.fullName.trim()) e.fullName = 'Full name is required.';
       if (!phoneOk(l.phone)) e.phone = 'Enter a valid phone number.';
       if (!emailOk(l.email)) e.email = 'Enter a valid email address.';
-      if (!l.cnic.trim()) e.cnic = 'CNIC / B-Form number is required.';
       if (!l.institution.trim()) e.institution = 'Institution name is required.';
       if (!l.educationLevel.trim()) e.educationLevel = 'Grade / education level is required.';
     }
@@ -202,7 +205,7 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
         competition: '',
         teamType: 'individual',
         teamSize: 1,
-        lead: { fullName: '', phone: '', email: '', cnic: '', institution: '', educationLevel: '' },
+        lead: { fullName: '', phone: '', email: '', institution: '', educationLevel: '' },
         members: [],
         screenshot: '',
         transactionId: '',
@@ -297,12 +300,20 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
             onChange={(e) => set('competition', e.target.value)}
           >
             <option value="">Select a competition…</option>
-            {competitions.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name} — {formatPKR(c.fee)}/person
-              </option>
-            ))}
+            {competitions
+              .filter((c) => c.selectable !== false)
+              .map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name} — {formatPKR(c.fee)}
+                  {c.feeMode === 'per-team' ? '/team' : '/person'}
+                </option>
+              ))}
           </SelectInput>
+
+          <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 text-xs leading-relaxed text-emerald-200/90">
+            <span className="font-semibold text-emerald-300">Geo Party: Quiz Challenge</span> is compulsory and included
+            free with every registration — you are automatically enrolled, no extra fee.
+          </div>
 
           <div>
             <p className="label">Team Type <span className="text-rose-400">*</span></p>
@@ -340,7 +351,8 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
 
           {comp && (
             <div className="rounded-xl border border-edge bg-obsidian/50 p-4 text-sm text-slate-400">
-              <span className="text-gold-light">Selected:</span> {comp.name} · {formatPKR(comp.fee)} per participant ·{' '}
+              <span className="text-gold-light">Selected:</span> {comp.name} ·{' '}
+              {isPerTeam ? `${formatPKR(earlyFee)} per team` : `${formatPKR(earlyFee)} per participant`} ·{' '}
               {minTeam === maxTeam ? `${minTeam} member` : `${minTeam}–${maxTeam} members`}
             </div>
           )}
@@ -353,7 +365,6 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
           <TextInput label="Full Name" required value={form.lead.fullName} error={errors.fullName} onChange={(e) => setLead('fullName', e.target.value)} placeholder="e.g. Ayesha Khan" />
           <TextInput label="Phone / WhatsApp" required value={form.lead.phone} error={errors.phone} onChange={(e) => setLead('phone', e.target.value)} placeholder="03XXXXXXXXX" />
           <TextInput label="Email" type="email" required value={form.lead.email} error={errors.email} onChange={(e) => setLead('email', e.target.value)} placeholder="you@example.com" />
-          <TextInput label="CNIC / B-Form Number" required value={form.lead.cnic} error={errors.cnic} onChange={(e) => setLead('cnic', e.target.value)} placeholder="XXXXX-XXXXXXX-X" />
           <TextInput label="Institution / School / University" required className="sm:col-span-2" value={form.lead.institution} error={errors.institution} onChange={(e) => setLead('institution', e.target.value)} placeholder="School / College / University name" />
           <TextInput label="Grade / Education Level" required className="sm:col-span-2" value={form.lead.educationLevel} error={errors.educationLevel} onChange={(e) => setLead('educationLevel', e.target.value)} placeholder="e.g. Grade 10 / BS Computer Science" />
         </div>
@@ -508,8 +519,10 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
         category={form.category}
         teamType={form.teamType}
         teamSize={effectiveTeamSize}
-        feePerParticipant={feePerParticipant}
+        feePerParticipant={earlyFee}
+        feeMode={feeMode}
         totalFee={totalFee}
+        normalTotalFee={normalTotalFee}
         bankDetails={bankDetails}
       />
     </div>

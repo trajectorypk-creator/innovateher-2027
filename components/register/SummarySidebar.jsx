@@ -2,8 +2,20 @@ import { Info } from 'lucide-react';
 import { EVENT, CATEGORIES } from '@/lib/constants';
 import { formatPKR } from '@/lib/utils';
 
-export default function SummarySidebar({ competition, category, teamType, teamSize, feePerParticipant, totalFee, bankDetails }) {
+export default function SummarySidebar({
+  competition,
+  category,
+  teamType,
+  teamSize,
+  feePerParticipant,
+  feeMode = 'per-person',
+  totalFee,
+  normalTotalFee,
+  bankDetails,
+}) {
   const catName = CATEGORIES.find((c) => c.id === category)?.name;
+  const isPerTeam = feeMode === 'per-team';
+  const showDiscount = Number(normalTotalFee) > Number(totalFee);
   const rows = [
     { label: 'Event Date', value: EVENT.date },
     { label: 'Time', value: EVENT.time },
@@ -12,7 +24,7 @@ export default function SummarySidebar({ competition, category, teamType, teamSi
     { label: 'Category', value: catName || '—' },
     { label: 'Team Type', value: teamType === 'team' ? 'Team' : 'Individual' },
     { label: 'Team Size', value: `${teamSize} participant${teamSize > 1 ? 's' : ''}` },
-    { label: 'Fee / Participant', value: formatPKR(feePerParticipant) },
+    { label: isPerTeam ? 'Team Fee (Early Bird)' : 'Fee / Participant', value: formatPKR(feePerParticipant) },
   ];
 
   return (
@@ -33,9 +45,24 @@ export default function SummarySidebar({ competition, category, teamType, teamSi
 
           <div className="my-5 divider-glow" />
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-baseline justify-between">
             <span className="font-ui text-sm font-semibold uppercase tracking-wide text-slate-300">Total Fee</span>
-            <span className="font-display text-2xl font-black tabular-nums text-gold-light">{formatPKR(totalFee)}</span>
+            <div className="flex items-baseline gap-2">
+              {showDiscount && (
+                <span className="text-sm text-slate-500 line-through">{formatPKR(normalTotalFee)}</span>
+              )}
+              <span className="font-display text-2xl font-black tabular-nums text-gold-light">{formatPKR(totalFee)}</span>
+            </div>
+          </div>
+          {showDiscount && (
+            <span className="mt-3 inline-flex rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+              Early Bird Discount Applied
+            </span>
+          )}
+
+          <div className="mt-4 rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3 text-xs text-emerald-200/90">
+            <p className="font-semibold text-emerald-300">Mandatory Add-on</p>
+            <p className="mt-1">Geo Party Quiz Challenge (Included)</p>
           </div>
 
           {bankDetails?.accountNumber && (

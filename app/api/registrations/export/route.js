@@ -23,7 +23,6 @@ export async function GET(req) {
     { label: 'Lead Name', value: (r) => r.lead?.fullName },
     { label: 'Lead Phone', value: (r) => r.lead?.phone },
     { label: 'Lead Email', value: (r) => r.lead?.email },
-    { label: 'Lead CNIC/B-Form', value: (r) => r.lead?.cnic },
     { label: 'Institution', value: (r) => r.lead?.institution },
     { label: 'Education Level', value: (r) => r.lead?.educationLevel },
     {

@@ -31,17 +31,19 @@ async function main() {
   await Settings.updateOne(
     { key: 'global' },
     {
-      $set: { bankDetails: DEFAULT_SETTINGS.bankDetails },
+      $set: {
+        bankDetails: DEFAULT_SETTINGS.bankDetails,
+        competitions: DEFAULT_SETTINGS.competitions,
+      },
       $setOnInsert: {
         key: 'global',
         venue: DEFAULT_SETTINGS.venue,
         registrationOpen: DEFAULT_SETTINGS.registrationOpen,
-        competitions: DEFAULT_SETTINGS.competitions,
       },
     },
     { upsert: true }
   );
-  console.log('• Settings initialised / payment details updated');
+  console.log('• Settings initialised / payment details + competitions updated');
 
   await mongoose.disconnect();
   console.log('✔ Seed complete');

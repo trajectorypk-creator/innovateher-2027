@@ -5,8 +5,8 @@ import { EVENT } from '@/lib/constants';
 const exploreLinks = [
   { href: '/#home', label: 'Home' },
   { href: '/#about', label: 'About' },
-  { href: '/#competitions', label: 'Competitions' },
-  { href: '/#workshops', label: 'Workshops' },
+  { href: '/#competitions', label: 'Competition Modules' },
+  { href: '/#workshops', label: 'Interactive Learning Sessions' },
   { href: '/#awards', label: 'Awards' },
 ];
 
