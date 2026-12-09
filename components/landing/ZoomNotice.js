@@ -41,7 +41,7 @@ export default function ZoomNotice() {
           </h2>
 
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300">
-            10 days prior to the event — before <strong className="font-semibold text-white">{EVENT.date}</strong> — a{' '}
+            10 days prior to the event (before <strong className="font-semibold text-white">{EVENT.date}</strong>) — a{' '}
             <strong className="font-semibold text-white">Zoom meeting</strong> will be held after registration. Full
             guidance, learning and complete event details will be shared with all registered participants.
           </p>

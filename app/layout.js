@@ -11,7 +11,7 @@ export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: 'Girls in Tech: InnovateHER 2027 | Trajectory Training & Consultancy',
   description:
-    'Pakistan’s First-Ever Girls in Tech Challenge & Festival. Her Ideas. Her Innovation. Her Future. 30 January 2027 — Female students only.',
+    'Pakistan’s First-Ever Girls in Tech Challenge & Festival. Her Ideas. Her Innovation. Her Future. 28 January 2027 — Female students only.',
   keywords: [
     'InnovateHER 2027',
     'Girls in Tech Pakistan',

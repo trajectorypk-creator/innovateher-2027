@@ -32,12 +32,12 @@ async function main() {
     { key: 'global' },
     {
       $set: {
+        venue: DEFAULT_SETTINGS.venue,
         bankDetails: DEFAULT_SETTINGS.bankDetails,
         competitions: DEFAULT_SETTINGS.competitions,
       },
       $setOnInsert: {
         key: 'global',
-        venue: DEFAULT_SETTINGS.venue,
         registrationOpen: DEFAULT_SETTINGS.registrationOpen,
       },
     },

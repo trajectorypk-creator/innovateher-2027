@@ -6,11 +6,12 @@ import ZoomNotice from '@/components/landing/ZoomNotice';
 import Awards from '@/components/landing/Awards';
 import CTABanner from '@/components/landing/CTABanner';
 import { getSettings } from '@/lib/settings';
+import { EVENT } from '@/lib/constants';
 
 export const dynamic = 'force-dynamic';
 
 export default async function LandingPage() {
-  let venue = 'To Be Announced';
+  let venue = EVENT.venue;
   try {
     const settings = await getSettings();
     venue = settings?.venue || venue;

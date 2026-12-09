@@ -54,7 +54,7 @@ export default function About() {
               <p className="mt-4 text-sm leading-relaxed text-slate-400">
                 {i === 0
                   ? 'Designed for younger innovators getting started with technology — beginner-friendly challenges with strong mentorship and support.'
-                  : 'For older students and university participants competing at a higher technical level across hardware, electronics, AI and STEM tracks.'}
+                  : 'For older school and college students competing at a higher technical level across hardware, electronics, AI and STEM tracks.'}
               </p>
             </div>
           ))}

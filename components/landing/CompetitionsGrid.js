@@ -141,7 +141,7 @@ export default function CompetitionsGrid() {
                 <div>
                   <p className="line-clamp-3 text-sm leading-relaxed text-slate-400">{c.desc}</p>
                   {c.importantNote && (
-                    <p className="mt-3 line-clamp-2 rounded-md border border-amber-500/25 bg-amber-500/5 px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-200/90">
+                    <p className="mt-3 rounded-md border border-amber-500/25 bg-amber-500/5 px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-200/90">
                       {c.importantNote}
                     </p>
                   )}
