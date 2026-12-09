@@ -64,14 +64,20 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
     });
   }, [effectiveTeamSize]);
 
-  // Reset team when competition changes.
+  // Reset the participation mode when the competition changes. Hybrid modules
+  // (Robo Race / Circuit Design) default to Team up to the full team size; solo
+  // modules default to Individual; other modules keep the user's choice.
   useEffect(() => {
     if (!comp) return;
-    setForm((f) => ({
-      ...f,
-      teamType: maxTeam === 1 ? 'individual' : f.teamType,
-      teamSize: f.teamType === 'team' ? Math.min(Math.max(f.teamSize || minTeam, minTeam), maxTeam) : 1,
-    }));
+    setForm((f) => {
+      if (maxTeam === 1) return { ...f, teamType: 'individual', teamSize: 1 };
+      if (comp.feeMode === 'team-or-individual') return { ...f, teamType: 'team', teamSize: maxTeam };
+      return {
+        ...f,
+        teamType: f.teamType,
+        teamSize: f.teamType === 'team' ? Math.min(Math.max(f.teamSize || minTeam, minTeam), maxTeam) : 1,
+      };
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [form.competition]);
 
@@ -322,16 +328,22 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
 
           <div className="rounded-xl border border-cyan-400/25 bg-cyan-400/5 p-4 text-xs leading-relaxed text-cyan-200/90">
             <span className="font-semibold text-cyan-300">Tech Quiz-Jeopardy</span> is mandatory for all teams
-            participating — no registration charges, you are automatically enrolled.
+            participating — no Registration charges, you are automatically enrolled.
           </div>
 
           <div>
             <p className="label">Team Type <span className="text-rose-400">*</span></p>
             <div className="grid gap-3 sm:grid-cols-2">
-              {[
-                { id: 'individual', label: 'Individual', desc: 'Registering on your own.' },
-                { id: 'team', label: 'Team', desc: comp ? `Up to ${maxTeam} members.` : 'Register with teammates.' },
-              ].map((t) => {
+              {(comp && feeMode === 'team-or-individual'
+                ? [
+                    { id: 'team', label: `Team (Up to ${maxTeam} Members)`, desc: `${formatPKR(comp.fee)} / team` },
+                    { id: 'individual', label: 'Interested Individual (Solo)', desc: `${formatPKR(comp.individualFee ?? comp.fee)} / person` },
+                  ]
+                : [
+                    { id: 'individual', label: 'Individual', desc: 'Registering on your own.' },
+                    { id: 'team', label: 'Team', desc: comp ? `Up to ${maxTeam} members.` : 'Register with teammates.' },
+                  ]
+              ).map((t) => {
                 const disabled = t.id === 'team' && maxTeam === 1;
                 return (
                   <button
@@ -379,8 +391,8 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
           <TextInput label="Full Name" required value={form.lead.fullName} error={errors.fullName} onChange={(e) => setLead('fullName', e.target.value)} placeholder="e.g. Ayesha Khan" />
           <TextInput label="Phone / WhatsApp" required value={form.lead.phone} error={errors.phone} onChange={(e) => setLead('phone', e.target.value)} placeholder="03XXXXXXXXX" />
           <TextInput label="Email" type="email" required value={form.lead.email} error={errors.email} onChange={(e) => setLead('email', e.target.value)} placeholder="you@example.com" />
-          <TextInput label="Institution / School / University" required className="sm:col-span-2" value={form.lead.institution} error={errors.institution} onChange={(e) => setLead('institution', e.target.value)} placeholder="School / College / University name" />
-          <TextInput label="Grade / Education Level" required className="sm:col-span-2" value={form.lead.educationLevel} error={errors.educationLevel} onChange={(e) => setLead('educationLevel', e.target.value)} placeholder="e.g. Grade 10 / BS Computer Science" />
+          <TextInput label="Institution / School" required className="sm:col-span-2" value={form.lead.institution} error={errors.institution} onChange={(e) => setLead('institution', e.target.value)} placeholder="School name" />
+          <TextInput label="Grade / Education Level" required className="sm:col-span-2" value={form.lead.educationLevel} error={errors.educationLevel} onChange={(e) => setLead('educationLevel', e.target.value)} placeholder="e.g. Grade 10" />
         </div>
       )}
 
@@ -410,7 +422,7 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
                     <TextInput label="Phone" value={m.phone} onChange={(e) => setMember(i, 'phone', e.target.value)} disabled={useMyDetails && i === 0} />
                     <TextInput label="Education Level" value={m.educationLevel} onChange={(e) => setMember(i, 'educationLevel', e.target.value)} disabled={useMyDetails && i === 0} />
                     <TextInput label="Institution" value={m.institution} onChange={(e) => setMember(i, 'institution', e.target.value)} disabled={useMyDetails && i === 0} />
-                    <TextInput label="Degree / Class" value={m.degreeClass} onChange={(e) => setMember(i, 'degreeClass', e.target.value)} placeholder="e.g. Grade 11 / BSc" />
+                    <TextInput label="Degree / Class" value={m.degreeClass} onChange={(e) => setMember(i, 'degreeClass', e.target.value)} placeholder="e.g. Grade 11" />
                   </div>
                 </div>
               ))}
@@ -535,6 +547,7 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
         category={form.category}
         teamType={form.teamType}
         teamSize={effectiveTeamSize}
+        maxTeam={maxTeam}
         feePerParticipant={unitFee}
         feeMode={feeMode}
         totalFee={totalFee}

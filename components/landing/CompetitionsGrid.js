@@ -62,7 +62,7 @@ export default function CompetitionsGrid() {
         <span className="section-eyebrow">Competition Modules</span>
         <h2 className="section-title">Choose Your Challenge</h2>
         <p className="mx-auto mt-4 max-w-2xl text-slate-400">
-          Four challenge modules across robotics, electronics, STEM quiz and AI creativity. Open to female students only.
+          Four challenge modules across Robotics, electronics, STEM Quiz and AI creativity. Open to female students only.
         </p>
       </div>
 
@@ -83,8 +83,8 @@ export default function CompetitionsGrid() {
       </div>
 
       <p className="mx-auto mt-5 max-w-2xl rounded-lg border border-cyan-400/25 bg-cyan-400/5 px-4 py-2.5 text-center text-xs text-cyan-200/90">
-        <strong className="font-semibold text-cyan-300">Tech Quiz-Jeopardy</strong> — quiz challenge is mandatory for all
-        teams participating, with no registration charges.
+        <strong className="font-semibold text-cyan-300">Tech Quiz-Jeopardy</strong> — Quiz Challenge is mandatory for all
+        teams participating, with no Registration charges.
       </p>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

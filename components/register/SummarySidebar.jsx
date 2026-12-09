@@ -7,6 +7,7 @@ export default function SummarySidebar({
   category,
   teamType,
   teamSize,
+  maxTeam,
   feePerParticipant,
   feeMode = 'per-person',
   totalFee,
@@ -16,6 +17,7 @@ export default function SummarySidebar({
   const catName = CATEGORIES.find((c) => c.id === category)?.name;
   const isTeamPrice = teamType === 'team' || feeMode === 'per-team';
   const showDiscount = Number(normalTotalFee) > Number(totalFee);
+  const teamSizeLabel = teamType === 'team' ? `Up to ${maxTeam || teamSize} members` : '1 participant';
   const rows = [
     { label: 'Event Date', value: EVENT.date },
     { label: 'Time', value: EVENT.time },
@@ -23,7 +25,7 @@ export default function SummarySidebar({
     { label: 'Competition', value: competition?.name || '—' },
     { label: 'Category', value: catName || '—' },
     { label: 'Team Type', value: teamType === 'team' ? 'Team' : 'Individual' },
-    { label: 'Team Size', value: `${teamSize} participant${teamSize > 1 ? 's' : ''}` },
+    { label: 'Team Size', value: teamSizeLabel },
     { label: isTeamPrice ? 'Team Fee (Early Bird)' : 'Fee / Participant', value: formatPKR(feePerParticipant) },
   ];
 
@@ -62,7 +64,7 @@ export default function SummarySidebar({
 
           <div className="mt-4 rounded-lg border border-cyan-400/25 bg-cyan-400/5 p-3 text-xs text-cyan-200/90">
             <p className="font-semibold text-cyan-300">Mandatory Add-on</p>
-            <p className="mt-1">Tech Quiz-Jeopardy (Included — no registration charges)</p>
+            <p className="mt-1">Tech Quiz-Jeopardy (Included — no Registration charges)</p>
           </div>
 
           {bankDetails?.accountNumber && (
