@@ -10,10 +10,10 @@ export default function About() {
             Pakistan’s First-Ever <span className="text-gold-light">Girls in Tech</span> Challenge
           </h2>
           <p className="mt-5 text-base leading-relaxed text-slate-400">
-            <strong className="text-slate-200">{EVENT.title}</strong> is a one-day national festival dedicated to
+            <strong className="text-slate-200">{EVENT.title}</strong> is a one day national festival dedicated to
             empowering young women to imagine, innovate and inspire. Organized by{' '}
             <strong className="text-slate-200">{EVENT.organizer}</strong> — specialists in{' '}
-            {EVENT.organizerDesc.toLowerCase()} — the event brings together female students from across Pakistan to
+            {EVENT.organizerDesc} — the event brings together female students from across Pakistan to
             compete, learn and showcase their potential in technology.
           </p>
           <p className="mt-4 text-base leading-relaxed text-slate-400">
