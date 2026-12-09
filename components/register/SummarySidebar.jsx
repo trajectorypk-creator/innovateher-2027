@@ -1,5 +1,5 @@
 import { Info } from 'lucide-react';
-import { EVENT, CATEGORIES, EARLY_BIRD_NOTE } from '@/lib/constants';
+import { EVENT, CATEGORIES } from '@/lib/constants';
 import { formatPKR } from '@/lib/utils';
 
 export default function SummarySidebar({
@@ -8,14 +8,11 @@ export default function SummarySidebar({
   teamType,
   teamSize,
   maxTeam,
-  feePerParticipant,
-  feeMode = 'per-person',
   totalFee,
   normalTotalFee,
   bankDetails,
 }) {
   const catName = CATEGORIES.find((c) => c.id === category)?.name;
-  const isTeamPrice = teamType === 'team' || feeMode === 'per-team';
   const showDiscount = Number(normalTotalFee) > Number(totalFee);
   const teamSizeLabel = teamType === 'team' ? `Up to ${maxTeam || teamSize} members` : '1 participant';
   const rows = [
@@ -26,7 +23,6 @@ export default function SummarySidebar({
     { label: 'Category', value: catName || '—' },
     { label: 'Team Type', value: teamType === 'team' ? 'Team' : 'Individual' },
     { label: 'Team Size', value: teamSizeLabel },
-    { label: isTeamPrice ? 'Team Fee (Early Bird)' : 'Fee / Participant', value: formatPKR(feePerParticipant) },
   ];
 
   return (
@@ -58,7 +54,7 @@ export default function SummarySidebar({
           </div>
           {showDiscount && (
             <span className="mt-3 inline-flex rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-              {EARLY_BIRD_NOTE}
+              Early Bird Discount Applied
             </span>
           )}
 

@@ -548,8 +548,6 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
         teamType={form.teamType}
         teamSize={effectiveTeamSize}
         maxTeam={maxTeam}
-        feePerParticipant={unitFee}
-        feeMode={feeMode}
         totalFee={totalFee}
         normalTotalFee={normalTotalFee}
         bankDetails={bankDetails}
