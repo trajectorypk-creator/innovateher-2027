@@ -96,7 +96,7 @@ export default function SettingsPanel() {
 
       <div className="card p-6">
         <h3 className="font-ui text-sm font-bold uppercase tracking-wide text-white">Competition Fees &amp; Team Sizes</h3>
-        <p className="mt-1 text-xs text-slate-500">Fee is charged per participant.</p>
+        <p className="mt-1 text-xs text-slate-500">Fee is the module’s headline rate — a flat per-team fee for team modules, or per participant for solo modules.</p>
         <div className="mt-5 space-y-3">
           {settings.competitions.map((c, i) => (
             <div key={c.id} className="grid items-end gap-3 rounded-xl border border-edge bg-obsidian/40 p-4 sm:grid-cols-12">
@@ -117,7 +117,7 @@ export default function SettingsPanel() {
           ))}
         </div>
         <p className="mt-3 text-xs text-slate-500">
-          Example: a team of 3 in a competition priced {formatPKR(1500)} = {formatPKR(4500)} total.
+          Robo Race &amp; Circuit Design charge a flat {formatPKR(1500)} per team or {formatPKR(650)} per individual.
         </p>
       </div>
 

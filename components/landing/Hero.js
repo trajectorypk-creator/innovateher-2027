@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Calendar, Clock, MapPin, Users } from 'lucide-react';
 import { EVENT } from '@/lib/constants';
 
-const RAIL_TRACKS = ['ROBOTICS: ROBO RACE', 'CIRCUIT DESIGN', 'GEO QUIZ', 'AI CREATIVE POSTER', 'ROBO RACE', 'AI POSTER'];
+const RAIL_TRACKS = ['ROBOTICS: ROBO RACE', 'CIRCUIT DESIGN', 'TECH QUIZ', 'AI CREATIVE POSTER', 'ROBO RACE', 'AI POSTER'];
 const RAIL_THEME = ['INNOVATEHER 2027', 'IMAGINE', 'INNOVATE', 'INSPIRE', 'GIRLS IN TECH', '28 JAN 2027'];
 
 function RailContent({ items, bulletClass, flip = false }) {

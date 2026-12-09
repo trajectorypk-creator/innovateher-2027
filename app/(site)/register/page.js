@@ -20,7 +20,7 @@ export default function RegisterPage({ searchParams }) {
         <h1 className="section-title">Join InnovateHER 2027</h1>
         <p className="mx-auto mt-4 max-w-2xl text-slate-400">
           {EVENT.subtitle}. Complete the form below to secure your place — open to female students only. Need help? Call{' '}
-          <a href={`tel:${EVENT.contact}`} className="font-semibold text-gold-light">{EVENT.contact}</a>.
+          <a href={`tel:${EVENT.contactPrimary}`} className="font-semibold text-gold-light">{EVENT.contact}</a>.
         </p>
       </div>
 

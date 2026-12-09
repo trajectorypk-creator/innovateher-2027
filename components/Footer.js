@@ -85,7 +85,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-slate-400">
             <li className="flex items-center gap-2">
               <Phone className="h-4 w-4 flex-none text-gold-light" strokeWidth={1.75} />
-              <a href={`tel:${EVENT.contact}`} className="hover:text-gold-light">
+              <a href={`tel:${EVENT.contactPrimary}`} className="hover:text-gold-light">
                 {EVENT.contact}
               </a>
             </li>

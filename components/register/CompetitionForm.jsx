@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, Copy, Image as ImageIcon, Lock } from 'lu
 import { TextInput, SelectInput, Checkbox } from '@/components/ui/Field';
 import { useToast } from '@/components/Toast';
 import { compressImage } from '@/lib/image';
-import { CATEGORIES } from '@/lib/constants';
+import { CATEGORIES, EVENT, EARLY_BIRD_NOTE, computeFee } from '@/lib/constants';
 import { formatPKR } from '@/lib/utils';
 import SummarySidebar from './SummarySidebar';
 
@@ -45,11 +45,12 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
   const maxTeam = comp?.maxTeam || 1;
   const effectiveTeamSize = form.teamType === 'team' ? Math.min(Math.max(form.teamSize, minTeam), maxTeam) : 1;
   const feeMode = comp?.feeMode || 'per-person';
-  const earlyFee = comp?.fee || 0;
-  const normalFee = comp?.normalFee ?? earlyFee;
-  const isPerTeam = feeMode === 'per-team';
-  const totalFee = isPerTeam ? earlyFee : earlyFee * effectiveTeamSize;
-  const normalTotalFee = isPerTeam ? normalFee : normalFee * effectiveTeamSize;
+  const { unit: unitFee, total: totalFee, normalTotal: normalTotalFee } = computeFee(comp, {
+    teamType: form.teamType,
+    teamSize: effectiveTeamSize,
+  });
+  const isTeamPrice = form.teamType === 'team' || feeMode === 'per-team';
+  const showDiscount = Number(normalTotalFee) > Number(totalFee);
 
   // Keep the members array length in sync with the effective team size.
   useEffect(() => {
@@ -239,7 +240,7 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
         </span>
         <h3 className="mt-3 font-display text-lg font-bold uppercase tracking-wide text-gold-light">Registration Closed</h3>
         <p className="mt-2 text-sm text-slate-400">
-          Competition registration is currently closed. Please check back soon or contact us at 03362246010.
+          Competition registration is currently closed. Please check back soon or contact us at {EVENT.contact}.
         </p>
       </div>
     );
@@ -311,15 +312,17 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
               .filter((c) => c.selectable !== false)
               .map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.name} — {formatPKR(c.fee)}
-                  {c.feeMode === 'per-team' ? '/team' : '/person'}
+                  {c.name} —{' '}
+                  {c.feeMode === 'team-or-individual'
+                    ? `${formatPKR(c.fee)}/team (2–3) · Individual ${formatPKR(c.individualFee ?? c.fee)}`
+                    : `${formatPKR(c.fee)}${c.feeMode === 'per-team' ? '/team' : '/person'}`}
                 </option>
               ))}
           </SelectInput>
 
           <div className="rounded-xl border border-cyan-400/25 bg-cyan-400/5 p-4 text-xs leading-relaxed text-cyan-200/90">
-            <span className="font-semibold text-cyan-300">Geo Party: Quiz Challenge</span> is compulsory and included
-            free with every registration — you are automatically enrolled, no extra fee.
+            <span className="font-semibold text-cyan-300">Tech Quiz-Jeopardy</span> is mandatory for all teams
+            participating — no registration charges, you are automatically enrolled.
           </div>
 
           <div>
@@ -359,8 +362,12 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
           {comp && (
             <div className="rounded-xl border border-edge bg-obsidian/50 p-4 text-sm text-slate-400">
               <span className="text-gold-light">Selected:</span> {comp.name} ·{' '}
-              {isPerTeam ? `${formatPKR(earlyFee)} per team` : `${formatPKR(earlyFee)} per participant`} ·{' '}
-              {minTeam === maxTeam ? `${minTeam} member` : `${minTeam}–${maxTeam} members`}
+              {feeMode === 'team-or-individual'
+                ? `${formatPKR(comp.fee)} per team (2–3) or ${formatPKR(comp.individualFee ?? comp.fee)} individual`
+                : isTeamPrice
+                ? `${formatPKR(unitFee)} per team`
+                : `${formatPKR(unitFee)} per participant`}{' '}
+              · {minTeam === maxTeam ? `${minTeam} member` : `${minTeam}–${maxTeam} members`}
             </div>
           )}
         </div>
@@ -415,6 +422,11 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
       {/* Step 4 */}
       {step === 4 && (
         <div className="space-y-6">
+          {showDiscount && (
+            <p className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-amber-300">
+              {EARLY_BIRD_NOTE}
+            </p>
+          )}
           <div className="rounded-xl border border-gold/30 bg-gold/5 p-5">
             <p className="font-ui text-sm font-bold uppercase tracking-wide text-gold-light">Payment Details</p>
             <p className="mt-1 text-xs text-slate-400">
@@ -523,7 +535,7 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
         category={form.category}
         teamType={form.teamType}
         teamSize={effectiveTeamSize}
-        feePerParticipant={earlyFee}
+        feePerParticipant={unitFee}
         feeMode={feeMode}
         totalFee={totalFee}
         normalTotalFee={normalTotalFee}

@@ -1,11 +1,11 @@
-import { Award, BadgeCheck, Medal, Rocket, ScrollText, Sparkles, Trophy } from 'lucide-react';
+import { Award, BadgeCheck, Medal, Rocket, Sparkles, Trophy } from 'lucide-react';
 import { AWARDS } from '@/lib/constants';
 
-const AWARD_ICONS = [Trophy, Medal, Award, Rocket, Sparkles, BadgeCheck, ScrollText];
+const AWARD_ICONS = [Trophy, Medal, Award, Rocket, Sparkles, BadgeCheck];
 
 export default function Awards() {
   return (
-    <section id="awards" className="shell py-20">
+    <section id="awards" className="shell overflow-hidden py-20">
       <div className="text-center">
         <span className="section-eyebrow">Awards &amp; Recognition</span>
         <h2 className="section-title">Celebrating Her Achievement</h2>
@@ -18,16 +18,11 @@ export default function Awards() {
       <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {AWARDS.map((a, i) => {
           const featured = i < 3;
-          const isBanner = i === 6;
           const Icon = AWARD_ICONS[i] || Award;
           return (
             <div
               key={a.title}
-              className={`card card-hover flex h-full flex-col p-6 ${
-                isBanner
-                  ? 'items-center justify-center gap-2 text-center sm:col-span-2 sm:flex-row sm:gap-4 sm:text-left lg:col-span-3'
-                  : ''
-              } ${featured ? 'border-gold/30' : ''}`}
+              className={`card card-hover flex h-full min-w-0 flex-col p-6 ${featured ? 'border-gold/30' : ''}`}
             >
               <div className="flex items-center gap-3">
                 <span
@@ -41,7 +36,7 @@ export default function Awards() {
                   {a.title}
                 </h3>
               </div>
-              <p className={`mt-3 text-sm leading-relaxed text-slate-400 ${isBanner ? 'sm:mt-0' : ''}`}>{a.desc}</p>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">{a.desc}</p>
             </div>
           );
         })}

@@ -4,7 +4,7 @@ import Registration from '@/lib/models/Registration';
 import { getSettings } from '@/lib/settings';
 import { getAdmin } from '@/lib/auth';
 import { makeRegId } from '@/lib/utils';
-import { COMPETITIONS } from '@/lib/constants';
+import { COMPETITIONS, computeFee } from '@/lib/constants';
 import { sendAdminRegistrationEmail } from '@/lib/mailer';
 
 export const runtime = 'nodejs';
@@ -44,9 +44,12 @@ export async function POST(req) {
     }
 
     const teamType = body.teamType === 'team' ? 'team' : 'individual';
-    let teamSize = teamType === 'team' ? Number(body.teamSize) || 1 : 1;
-    if (teamSize < comp.minTeam) teamSize = comp.minTeam;
-    if (teamSize > comp.maxTeam) teamSize = comp.maxTeam;
+    let teamSize = 1;
+    if (teamType === 'team') {
+      teamSize = Number(body.teamSize) || comp.minTeam || 2;
+      if (teamSize < comp.minTeam) teamSize = comp.minTeam;
+      if (teamSize > comp.maxTeam) teamSize = comp.maxTeam;
+    }
 
     let members = Array.isArray(body.members) ? body.members.slice(0, Math.max(0, teamSize - 1)) : [];
     if (teamType === 'team') {
@@ -65,9 +68,11 @@ export async function POST(req) {
 
     await connectDB();
 
-    const feePerParticipant = Number(comp.fee) || 0;
-    // Per-team modules charge a flat team fee; per-person modules multiply by team size.
-    const totalFee = comp.feeMode === 'per-team' ? feePerParticipant : feePerParticipant * teamSize;
+    // Hybrid modules charge a flat team fee for teams and a per-person fee for
+    // solo entrants; per-team modules charge a flat fee; per-person modules
+    // multiply by team size. `computeFee` centralises this so the frontend and
+    // backend always agree (Team 1,500 / Individual 650 for Robo Race & Circuit Design).
+    const { unit: feePerParticipant, total: totalFee } = computeFee(comp, { teamType, teamSize });
 
     let regId = makeRegId();
     for (let i = 0; i < 6; i++) {

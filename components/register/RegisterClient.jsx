@@ -31,6 +31,7 @@ export default function RegisterClient({ preselect = '', initialTab = 'competiti
               name: c.name,
               feeMode: c.feeMode,
               normalFee: c.normalFee,
+              individualFee: c.individualFee,
               selectable: c.selectable,
             };
           }),

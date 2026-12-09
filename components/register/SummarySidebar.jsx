@@ -1,5 +1,5 @@
 import { Info } from 'lucide-react';
-import { EVENT, CATEGORIES } from '@/lib/constants';
+import { EVENT, CATEGORIES, EARLY_BIRD_NOTE } from '@/lib/constants';
 import { formatPKR } from '@/lib/utils';
 
 export default function SummarySidebar({
@@ -14,7 +14,7 @@ export default function SummarySidebar({
   bankDetails,
 }) {
   const catName = CATEGORIES.find((c) => c.id === category)?.name;
-  const isPerTeam = feeMode === 'per-team';
+  const isTeamPrice = teamType === 'team' || feeMode === 'per-team';
   const showDiscount = Number(normalTotalFee) > Number(totalFee);
   const rows = [
     { label: 'Event Date', value: EVENT.date },
@@ -24,7 +24,7 @@ export default function SummarySidebar({
     { label: 'Category', value: catName || '—' },
     { label: 'Team Type', value: teamType === 'team' ? 'Team' : 'Individual' },
     { label: 'Team Size', value: `${teamSize} participant${teamSize > 1 ? 's' : ''}` },
-    { label: isPerTeam ? 'Team Fee (Early Bird)' : 'Fee / Participant', value: formatPKR(feePerParticipant) },
+    { label: isTeamPrice ? 'Team Fee (Early Bird)' : 'Fee / Participant', value: formatPKR(feePerParticipant) },
   ];
 
   return (
@@ -56,13 +56,13 @@ export default function SummarySidebar({
           </div>
           {showDiscount && (
             <span className="mt-3 inline-flex rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-              Early Bird Discount Applied
+              {EARLY_BIRD_NOTE}
             </span>
           )}
 
           <div className="mt-4 rounded-lg border border-cyan-400/25 bg-cyan-400/5 p-3 text-xs text-cyan-200/90">
             <p className="font-semibold text-cyan-300">Mandatory Add-on</p>
-            <p className="mt-1">Geo Party Quiz Challenge (Included)</p>
+            <p className="mt-1">Tech Quiz-Jeopardy (Included — no registration charges)</p>
           </div>
 
           {bankDetails?.accountNumber && (

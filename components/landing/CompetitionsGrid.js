@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Bot, Brain, Check, CircuitBoard, Palette, X } from 'lucide-react';
-import { COMPETITIONS, COMPETITION_CATEGORIES } from '@/lib/constants';
+import { COMPETITIONS, COMPETITION_CATEGORIES, EARLY_BIRD_NOTE } from '@/lib/constants';
 import { formatPKR } from '@/lib/utils';
 
 const COMPETITION_ICONS = {
@@ -15,6 +15,7 @@ const COMPETITION_ICONS = {
 
 const isIncluded = (c) => c.feeMode === 'included' || c.selectable === false;
 const feeSuffix = (c) => (c.feeMode === 'per-team' ? '/team' : '/person');
+const individualFeeOf = (c) => c.individualFee ?? c.fee ?? 0;
 
 export default function CompetitionsGrid() {
   const [active, setActive] = useState('All');
@@ -51,6 +52,7 @@ export default function CompetitionsGrid() {
     const live = fees[c.id];
     const min = live?.minTeam ?? c.minTeam;
     const max = live?.maxTeam ?? c.maxTeam;
+    if (c.feeMode === 'team-or-individual') return `Team ${min}–${max} · or Individual`;
     return min === max ? `${min} member${min > 1 ? 's' : ''}` : `${min}–${max} members`;
   };
 
@@ -81,8 +83,8 @@ export default function CompetitionsGrid() {
       </div>
 
       <p className="mx-auto mt-5 max-w-2xl rounded-lg border border-cyan-400/25 bg-cyan-400/5 px-4 py-2.5 text-center text-xs text-cyan-200/90">
-        <strong className="font-semibold text-cyan-300">Geo Party: Quiz Challenge</strong> is compulsory and included
-        free with every registration — no extra fee.
+        <strong className="font-semibold text-cyan-300">Tech Quiz-Jeopardy</strong> — quiz challenge is mandatory for all
+        teams participating, with no registration charges.
       </p>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -152,6 +154,20 @@ export default function CompetitionsGrid() {
                     <p className="text-[11px] uppercase tracking-wider text-slate-500">Entry Fee</p>
                     {included ? (
                       <p className="font-semibold text-cyan-300">Included Free</p>
+                    ) : c.feeMode === 'team-or-individual' ? (
+                      <div className="space-y-0.5">
+                        <p className="flex items-baseline gap-1.5">
+                          {c.normalFee > early && (
+                            <span className="text-xs text-slate-500 line-through">{formatPKR(c.normalFee)}</span>
+                          )}
+                          <span className="font-semibold tabular-nums text-amber-400">{formatPKR(early)}</span>
+                          <span className="text-xs text-slate-500">/team</span>
+                        </p>
+                        <p className="flex items-baseline gap-1.5">
+                          <span className="font-semibold tabular-nums text-amber-400">{formatPKR(individualFeeOf(c))}</span>
+                          <span className="text-xs text-slate-500">/person</span>
+                        </p>
+                      </div>
                     ) : (
                       <p className="flex items-baseline gap-1.5">
                         {c.normalFee > early && (
@@ -167,6 +183,10 @@ export default function CompetitionsGrid() {
                     <p className="font-semibold tabular-nums text-slate-200">{included ? 'All participants' : teamOf(c)}</p>
                   </div>
                 </div>
+
+                {!included && c.normalFee > early && (
+                  <p className="mb-3 text-[11px] font-medium text-amber-300/90">{EARLY_BIRD_NOTE}</p>
+                )}
 
                 <div className="flex gap-2">
                   <button
@@ -245,6 +265,20 @@ export default function CompetitionsGrid() {
                 <p className="text-[11px] uppercase tracking-wider text-slate-500">Early Bird Fee</p>
                 {isIncluded(selected) ? (
                   <p className="font-semibold text-cyan-300">Included Free</p>
+                ) : selected.feeMode === 'team-or-individual' ? (
+                  <div className="space-y-0.5">
+                    <p className="flex items-baseline gap-1.5">
+                      {selected.normalFee > feeOf(selected.id) && (
+                        <span className="text-xs text-slate-500 line-through">{formatPKR(selected.normalFee)}</span>
+                      )}
+                      <span className="font-semibold tabular-nums text-amber-400">{formatPKR(feeOf(selected.id))}</span>
+                      <span className="text-xs text-slate-500">/team</span>
+                    </p>
+                    <p className="flex items-baseline gap-1.5">
+                      <span className="font-semibold tabular-nums text-amber-400">{formatPKR(individualFeeOf(selected))}</span>
+                      <span className="text-xs text-slate-500">/person</span>
+                    </p>
+                  </div>
                 ) : (
                   <p className="flex items-baseline gap-1.5">
                     {selected.normalFee > feeOf(selected.id) && (
@@ -262,6 +296,10 @@ export default function CompetitionsGrid() {
                 </p>
               </div>
             </div>
+
+            {!isIncluded(selected) && selected.normalFee > feeOf(selected.id) && (
+              <p className="mt-3 text-center text-[11px] font-medium text-amber-300/90">{EARLY_BIRD_NOTE}</p>
+            )}
 
             <div className="mt-6 flex gap-3">
               <button onClick={() => setSelected(null)} className="btn-ghost flex-1">Close</button>

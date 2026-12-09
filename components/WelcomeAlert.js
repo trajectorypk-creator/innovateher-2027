@@ -9,7 +9,7 @@ import { EVENT } from '@/lib/constants';
 const DISMISS_KEY = 'iher_welcome_dismissed_v1';
 
 const VOICE_SCRIPT =
-  "Welcome to Girls in Tech, InnovateHER 2027 — Pakistan's first ever girls in tech challenge and festival, taking place on the thirtieth of January 2027. Ten days before the event, a Zoom meeting will be held for all registered participants, where full guidance, learning and complete event details will be shared. Register now to secure your place. Her ideas, her innovation, her future.";
+  "Welcome to Girls in Tech, InnovateHER 2027 — Pakistan's first ever girls in tech challenge and festival, taking place on the twenty-eighth of January 2027. Ten days before the event, a Zoom orientation and guidance session will be held for all registered participants, where full guidance, learning and complete event details will be shared. Register now to secure your place. Her ideas, her innovation, her future.";
 
 export default function WelcomeAlert() {
   const pathname = usePathname();
