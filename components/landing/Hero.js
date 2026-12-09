@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { Calendar, Clock, MapPin, Users } from 'lucide-react';
 import { EVENT } from '@/lib/constants';
 
-const RAIL_TRACKS = ['ROBOTICS CHALLENGE', 'CIRCUIT DESIGN', 'TECH QUIZ', 'AI CREATIVE', 'INNOVATION', 'SUSTAINABLE SDGs'];
-const RAIL_THEME = ['INNOVATEHER 2027', 'IMAGINE', 'INNOVATE', 'INSPIRE', 'GIRLS IN TECH', '30 JAN 2027'];
+const RAIL_TRACKS = ['ROBOTICS: ROBO RACE', 'CIRCUIT DESIGN', 'GEO QUIZ', 'AI CREATIVE POSTER', 'ROBO RACE', 'AI POSTER'];
+const RAIL_THEME = ['INNOVATEHER 2027', 'IMAGINE', 'INNOVATE', 'INSPIRE', 'GIRLS IN TECH', '28 JAN 2027'];
 
 function RailContent({ items, bulletClass, flip = false }) {
   return (
@@ -123,20 +123,20 @@ export default function Hero({ venue = EVENT.venue }) {
             “{EVENT.tagline}”
           </p>
 
-          <dl className="mt-9 grid w-full max-w-4xl grid-cols-2 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur animate-fadeUp animate-delay-3 sm:grid-cols-4">
+          <dl className="mt-9 grid w-full max-w-4xl grid-cols-1 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur animate-fadeUp animate-delay-3 sm:grid-cols-2 lg:grid-cols-4">
             {info.map(({ Icon, label, value }, i) => (
               <div
                 key={label}
-                className={`flex items-center gap-3 border-white/10 px-4 py-3.5 text-left ${i % 2 === 1 ? 'border-l' : ''} ${
-                  i >= 2 ? 'border-t sm:border-t-0' : ''
-                } ${i > 0 ? 'sm:border-l' : ''}`}
+                className={`flex min-w-0 items-center gap-3 border-white/10 px-4 py-3.5 text-left ${i > 0 ? 'border-t' : ''} ${
+                  i === 1 ? 'sm:border-t-0' : ''
+                } ${i % 2 === 1 ? 'sm:border-l' : ''} ${i >= 2 ? 'lg:border-t-0' : ''} ${i > 0 ? 'lg:border-l' : ''}`}
               >
                 <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg border border-white/10 bg-white/5 text-indigo-300">
                   <Icon className="h-4 w-4" strokeWidth={1.75} />
                 </span>
                 <span className="min-w-0">
                   <dt className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">{label}</dt>
-                  <dd className="whitespace-nowrap text-xs font-semibold tabular-nums text-slate-100 sm:text-sm">{value}</dd>
+                  <dd className="break-words text-xs font-semibold tabular-nums text-slate-100 sm:text-sm">{value}</dd>
                 </span>
               </div>
             ))}

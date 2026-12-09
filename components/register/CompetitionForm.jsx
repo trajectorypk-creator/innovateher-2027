@@ -172,8 +172,12 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
   }
 
   async function submit() {
+    // The payment step is satisfied by the uploaded screenshot alone — no
+    // transaction ID is required anywhere in the flow.
     if (!validate(4)) {
-      toast.error('Please complete the payment step.');
+      toast.error(
+        form.screenshot ? 'Please accept the confirmations to continue.' : 'Please upload your payment screenshot.'
+      );
       return;
     }
     setSubmitting(true);
