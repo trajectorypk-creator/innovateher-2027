@@ -35,7 +35,6 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
     lead: { fullName: '', phone: '', email: '', institution: '', educationLevel: '' },
     members: [],
     screenshot: '',
-    transactionId: '',
     referralCode: '',
     agreeTruth: false,
     agreeRules: false,
@@ -127,7 +126,6 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
     }
     if (current === 4) {
       if (!form.screenshot) e.screenshot = 'Upload your payment screenshot.';
-      if (!form.transactionId.trim()) e.transactionId = 'Transaction ID is required.';
       if (!form.agreeTruth) e.agreeTruth = 'Please confirm the details are accurate.';
       if (!form.agreeRules) e.agreeRules = 'Please accept the competition rules.';
     }
@@ -191,7 +189,6 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
           lead: form.lead,
           members: form.members,
           screenshot: form.screenshot,
-          transactionId: form.transactionId,
           referralCode: form.referralCode,
         }),
       });
@@ -208,7 +205,6 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
         lead: { fullName: '', phone: '', email: '', institution: '', educationLevel: '' },
         members: [],
         screenshot: '',
-        transactionId: '',
         referralCode: '',
         agreeTruth: false,
         agreeRules: false,
@@ -411,7 +407,7 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
           <div className="rounded-xl border border-gold/30 bg-gold/5 p-5">
             <p className="font-ui text-sm font-bold uppercase tracking-wide text-gold-light">Payment Details</p>
             <p className="mt-1 text-xs text-slate-400">
-              Transfer the total fee to any account below, then upload your screenshot and enter the transaction ID.
+              Transfer the total fee to any account below, then upload your payment screenshot.
             </p>
             <div className="mt-4 space-y-2.5 text-sm">
               {[
@@ -475,10 +471,7 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
             {errors.screenshot && <p className="field-error">{errors.screenshot}</p>}
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <TextInput label="Transaction ID / Reference No." required value={form.transactionId} error={errors.transactionId} onChange={(e) => set('transactionId', e.target.value)} placeholder="e.g. 4829137465" />
-            <TextInput label="Referral Code (optional)" value={form.referralCode} onChange={(e) => set('referralCode', e.target.value)} placeholder="Optional" />
-          </div>
+          <TextInput label="Referral Code (optional)" value={form.referralCode} onChange={(e) => set('referralCode', e.target.value)} placeholder="Optional" />
 
           <div className="space-y-3 rounded-xl border border-edge bg-obsidian/50 p-4">
             <Checkbox checked={form.agreeTruth} onChange={(v) => set('agreeTruth', v)} error={errors.agreeTruth}>

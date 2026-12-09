@@ -59,9 +59,6 @@ export async function POST(req) {
       members = [];
     }
 
-    if (!body.transactionId || !String(body.transactionId).trim()) {
-      return NextResponse.json({ error: 'Transaction ID is required.' }, { status: 400 });
-    }
     if (!body.screenshot || !String(body.screenshot).trim()) {
       return NextResponse.json({ error: 'Payment screenshot is required.' }, { status: 400 });
     }
@@ -106,7 +103,6 @@ export async function POST(req) {
       totalFee,
       payment: {
         screenshot: body.screenshot,
-        transactionId: String(body.transactionId).trim(),
         referralCode: body.referralCode ? String(body.referralCode).trim() : '',
       },
       paymentStatus: 'pending',

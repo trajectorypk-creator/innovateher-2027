@@ -212,7 +212,6 @@ export default function RegistrationsTable({ competitions = [] }) {
                 <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Payment</p>
                 <dl className="space-y-2 text-sm">
                   {[
-                    ['Transaction ID', selected.payment?.transactionId],
                     ['Referral Code', selected.payment?.referralCode || '—'],
                     ['Fee / Participant', formatPKR(selected.feePerParticipant)],
                     ['Total Fee', formatPKR(selected.totalFee)],

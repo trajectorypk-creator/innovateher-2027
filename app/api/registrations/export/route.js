@@ -31,7 +31,6 @@ export async function GET(req) {
     },
     { label: 'Fee / Participant', value: (r) => r.feePerParticipant },
     { label: 'Total Fee (PKR)', value: (r) => r.totalFee },
-    { label: 'Transaction ID', value: (r) => r.payment?.transactionId },
     { label: 'Referral Code', value: (r) => r.payment?.referralCode },
     { label: 'Payment Status', value: (r) => r.paymentStatus },
     { label: 'Screenshot', value: (r) => r.payment?.screenshot },
