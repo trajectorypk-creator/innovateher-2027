@@ -58,7 +58,7 @@ export default function SummarySidebar({
 
           <div className="mt-4 rounded-lg border border-cyan-400/25 bg-cyan-400/5 p-3 text-xs text-cyan-200/90">
             <p className="font-semibold text-cyan-300">Mandatory Add-on</p>
-            <p className="mt-1">Tech Quiz-Jeopardy (Included — no Registration charges)</p>
+            <p className="mt-1">Tech Quiz-Jeopardy (No Registration charges)</p>
           </div>
 
           {bankDetails?.accountNumber && (

@@ -62,7 +62,7 @@ export default function CompetitionsGrid() {
         <span className="section-eyebrow">Competition Modules</span>
         <h2 className="section-title">Choose Your Challenge</h2>
         <p className="mx-auto mt-4 max-w-2xl text-slate-400">
-          Four challenge modules across Robotics, electronics, STEM Quiz and AI creativity. Open to female students only.
+          Four challenge modules across Robotics, Electronics, STEM Quiz and AI creativity. Open to Female students only.
         </p>
       </div>
 

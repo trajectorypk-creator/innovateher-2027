@@ -298,7 +298,6 @@ export default function CompetitionForm({ competitions = [], bankDetails = {}, r
                   }`}
                 >
                   <p className="font-ui text-sm font-bold text-white">{c.name}</p>
-                  <p className="mt-1 text-xs text-slate-400">{c.grades}</p>
                   <p className="text-xs text-slate-500">{c.ages}</p>
                 </button>
               ))}
