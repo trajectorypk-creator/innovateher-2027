@@ -11,7 +11,7 @@ export default function Workshops() {
           <span className="section-eyebrow">Interactive Learning Sessions</span>
           <h2 className="section-title">Explore. Learn. Get Inspired.</h2>
           <p className="mx-auto mt-4 max-w-2xl text-slate-400">
-            Beyond the competition floor — hands-on sessions, real-world demos and stories from women shaping technology.
+            Beyond the competition floor — hands-on sessions, Real-world demos and stories from Women shaping technology.
           </p>
         </div>
 

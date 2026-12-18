@@ -153,7 +153,7 @@ export default function CompetitionsGrid() {
                   <div>
                     <p className="text-[11px] uppercase tracking-wider text-slate-500">Entry Fee</p>
                     {included ? (
-                      <p className="font-semibold text-cyan-300">Included Free</p>
+                      <p className="font-semibold text-cyan-300">No Registration Fee</p>
                     ) : c.feeMode === 'team-or-individual' ? (
                       <div className="space-y-0.5">
                         <p className="flex items-baseline gap-1.5">
@@ -197,7 +197,7 @@ export default function CompetitionsGrid() {
                   </button>
                   {included ? (
                     <span className="inline-flex flex-1 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-4 py-2.5 text-sm font-semibold text-cyan-300">
-                      Included Free
+                      No Registration Fee
                     </span>
                   ) : (
                     <Link
@@ -264,7 +264,7 @@ export default function CompetitionsGrid() {
               <div>
                 <p className="text-[11px] uppercase tracking-wider text-slate-500">Early Bird Fee</p>
                 {isIncluded(selected) ? (
-                  <p className="font-semibold text-cyan-300">Included Free</p>
+                  <p className="font-semibold text-cyan-300">No Registration Fee</p>
                 ) : selected.feeMode === 'team-or-individual' ? (
                   <div className="space-y-0.5">
                     <p className="flex items-baseline gap-1.5">
