@@ -77,7 +77,7 @@ export default function SettingsPanel() {
         </p>
 
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
-          <TextInput label="Venue" value={settings.venue} onChange={(e) => setSettings((s) => ({ ...s, venue: e.target.value }))} placeholder="KIET University, North Nazimabad Campus" className="sm:col-span-2" />
+          <TextInput label="Venue" value={settings.venue} onChange={(e) => setSettings((s) => ({ ...s, venue: e.target.value }))} placeholder="UIT University" className="sm:col-span-2" />
         </div>
       </div>
 
